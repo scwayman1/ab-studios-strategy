@@ -1,0 +1,138 @@
+direction: right
+
+title: {
+  label: "Toolchain 2.0 — Lesson Planning Subsystem"
+  near: top-center
+  style.font-size: 20
+  style.bold: true
+  style.font-color: "#33475b"
+}
+
+teacher_input: "Teacher Input" {
+  shape: rectangle
+  style.fill: "#fde8e4"
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+  style.font-size: 13
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+retrieval: "Retrieval\n(Similar Prior Lessons)" {
+  shape: rectangle
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+draft: "Draft\n(Structured Lesson)" {
+  shape: rectangle
+  style.fill: "#fce4ec"
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+evaluate: "Evaluate\n(6 Dimensions)" {
+  shape: rectangle
+  style.fill: "#f8f4ff"
+  style.stroke: "#6a1b9a"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+critique: "Critique\n(Identify Weak Spots)" {
+  shape: rectangle
+  style.fill: "#fde8e4"
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+refine: "Targeted Refinement" {
+  shape: rectangle
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+quality_gate: "Quality Gate\n(Threshold Check)" {
+  shape: diamond
+  style.fill: "#c2185b"
+  style.stroke: "#880e4f"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.bold: true
+  style.font-color: "#ffffff"
+}
+
+publish: "Structured Publish\n(Reusable Blocks)" {
+  shape: rectangle
+  style.fill: "#e8635a"
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.font-size: 12
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#ffffff"
+}
+
+telemetry: "Telemetry\n(Token · Cost · Duration)" {
+  shape: rectangle
+  style.fill: "#f5f8fa"
+  style.stroke: "#425b76"
+  style.stroke-width: 2
+  style.font-size: 11
+  style.border-radius: 8
+  style.font-color: "#33475b"
+}
+
+memory_store: "Memory Store\n(Prior Lessons & Patterns)" {
+  shape: cylinder
+  style.fill: "#fce4ec"
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.font-size: 11
+  style.font-color: "#33475b"
+}
+
+teacher_input -> retrieval
+retrieval -> draft
+draft -> evaluate
+evaluate -> critique
+critique -> refine
+refine -> quality_gate
+quality_gate -> publish: "Pass" {
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+}
+quality_gate -> critique: "Fail — Re-refine" {
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
+publish -> telemetry: "Log" {
+  style.stroke: "#425b76"
+  style.stroke-dash: 4
+}
+telemetry -> memory_store: "Learning Signal" {
+  style.stroke: "#425b76"
+  style.stroke-dash: 4
+}
+memory_store -> retrieval: "Context Injection" {
+  style.stroke: "#7b1fa2"
+  style.stroke-dash: 4
+}

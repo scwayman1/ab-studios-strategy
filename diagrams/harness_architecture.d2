@@ -1,0 +1,207 @@
+direction: down
+
+title: {
+  label: "AB Studios — The Broader AI Harness"
+  near: top-center
+  style.font-size: 22
+  style.bold: true
+  style.font-color: "#33475b"
+}
+
+educator_layer: "Educator Experience Layer" {
+  shape: rectangle
+  style.fill: "#fde8e4"
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.font-size: 14
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+orchestration: "Orchestration Layer" {
+  shape: rectangle
+  style.fill: "#f3e5f5"
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 2
+  style.font-size: 14
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+
+  routing: "Agent Routing & Task Dispatch" {
+    shape: rectangle
+    style.fill: "#ffffff"
+    style.stroke: "#7b1fa2"
+    style.font-size: 12
+    style.border-radius: 8
+    style.font-color: "#33475b"
+  }
+  logic: "Orchestration Logic" {
+    shape: rectangle
+    style.fill: "#ffffff"
+    style.stroke: "#7b1fa2"
+    style.font-size: 12
+    style.border-radius: 8
+    style.font-color: "#33475b"
+  }
+}
+
+memory: "Memory & Context Layer" {
+  shape: rectangle
+  style.fill: "#fce4ec"
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.font-size: 14
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+
+  prior_lessons: "Prior Lesson Store" {
+    shape: cylinder
+    style.fill: "#ffffff"
+    style.stroke: "#c2185b"
+    style.font-size: 12
+    style.font-color: "#33475b"
+  }
+  teacher_prefs: "Teacher Preferences & Context" {
+    shape: cylinder
+    style.fill: "#ffffff"
+    style.stroke: "#c2185b"
+    style.font-size: 12
+    style.font-color: "#33475b"
+  }
+  eval_signals: "Evaluation Signals & Patterns" {
+    shape: cylinder
+    style.fill: "#ffffff"
+    style.stroke: "#c2185b"
+    style.font-size: 12
+    style.font-color: "#33475b"
+  }
+}
+
+agent_fleet: "Agent Fleet" {
+  shape: rectangle
+  style.fill: "#f8f4ff"
+  style.stroke: "#6a1b9a"
+  style.stroke-width: 2
+  style.font-size: 14
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+
+  toolchain: "Toolchain 2.0\n(Lesson Planning Subsystem)" {
+    shape: rectangle
+    style.fill: "#e8635a"
+    style.stroke: "#c2185b"
+    style.stroke-width: 2
+    style.font-size: 12
+    style.bold: true
+    style.border-radius: 8
+    style.font-color: "#ffffff"
+  }
+  cici: "CICI\n(Coaching & PD Agent)" {
+    shape: rectangle
+    style.fill: "#7b1fa2"
+    style.stroke: "#6a1b9a"
+    style.stroke-width: 2
+    style.font-size: 12
+    style.bold: true
+    style.border-radius: 8
+    style.font-color: "#ffffff"
+  }
+  workflow: "Workflow & Scheduling Agent" {
+    shape: rectangle
+    style.fill: "#ffffff"
+    style.stroke: "#7b1fa2"
+    style.stroke-width: 2
+    style.font-size: 12
+    style.border-radius: 8
+    style.font-color: "#33475b"
+  }
+  component: "Component Reuse Agent" {
+    shape: rectangle
+    style.fill: "#ffffff"
+    style.stroke: "#c2185b"
+    style.stroke-width: 2
+    style.font-size: 12
+    style.border-radius: 8
+    style.font-color: "#33475b"
+  }
+}
+
+quality_gate: "Quality Gate" {
+  shape: diamond
+  style.fill: "#c2185b"
+  style.stroke: "#880e4f"
+  style.stroke-width: 2
+  style.font-size: 13
+  style.bold: true
+  style.font-color: "#ffffff"
+}
+
+output: "Output Layer\n(Structured Blocks)" {
+  shape: rectangle
+  style.fill: "#fde8e4"
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+  style.font-size: 14
+  style.bold: true
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+telemetry: "Data & Telemetry Layer\n(Token · Cost · Duration · Feedback)" {
+  shape: rectangle
+  style.fill: "#f5f8fa"
+  style.stroke: "#425b76"
+  style.stroke-width: 2
+  style.font-size: 13
+  style.border-radius: 10
+  style.font-color: "#33475b"
+}
+
+educator_layer -> orchestration: "Request & Context" {
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+}
+orchestration -> memory: "Retrieve" {
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 2
+}
+memory -> orchestration: "Context Injection" {
+  style.stroke: "#7b1fa2"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
+orchestration -> agent_fleet: "Dispatch" {
+  style.stroke: "#6a1b9a"
+  style.stroke-width: 2
+}
+agent_fleet -> quality_gate: "Evaluated Output" {
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+}
+quality_gate -> output: "Pass" {
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+}
+quality_gate -> agent_fleet: "Refine" {
+  style.stroke: "#c2185b"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
+output -> educator_layer: "Deliver" {
+  style.stroke: "#e8635a"
+  style.stroke-width: 2
+}
+output -> telemetry: "Log" {
+  style.stroke: "#425b76"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
+telemetry -> memory: "Learning Signal" {
+  style.stroke: "#425b76"
+  style.stroke-width: 2
+  style.stroke-dash: 4
+}
